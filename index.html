@@ -2360,19 +2360,26 @@
       } catch (err) {}
     }
 
-    function downloadVCard() {
+   function downloadVCard() {
       const vcard = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "N:Bekhit;Ahmed Mohamed;;;",
+        "N:Bekhit;Ahmed;Mohamed;;",
         "FN:Ahmed Mohamed Bekhit",
-        "TITLE:Software Engineer",
-        "TEL;TYPE=CELL:+201100573160",
-        "EMAIL;TYPE=INTERNET:ahmedmohamedbekhit57@gmail.com",
-        "URL;TYPE=Portfolio:https://ahmedmohamedbekhit1.github.io/",
-        "URL;TYPE=LinkedIn:https://www.linkedin.com/in/ahmed-mohamed-bekhit/",
-        "URL;TYPE=GitHub:https://github.com/ahmedmohamedbekhit1",
+        "TITLE:Software Engineer (Full-Stack & Cloud)",
+        "ORG:Software Engineering Portfolio",
+        "TEL;TYPE=CELL,VOICE:+201100573160",
+        "EMAIL;TYPE=PREF,INTERNET:ahmedmohamedbekhit57@gmail.com",
         "ADR;TYPE=HOME:;;Alexandria;;;Egypt",
+        "item1.URL:https://ahmedmohamedbekhit1.github.io/",
+        "item1.X-ABLabel:Portfolio & CVs",
+        "item2.URL:https://www.linkedin.com/in/ahmed-mohamed-bekhit/",
+        "item2.X-ABLabel:LinkedIn",
+        "item3.URL:https://github.com/ahmedmohamedbekhit1",
+        "item3.X-ABLabel:GitHub",
+        "item4.URL:https://wa.me/201100573160",
+        "item4.X-ABLabel:WhatsApp",
+        "NOTE:Software Engineer | Full-Stack, Cloud & Cybersecurity Graduate (Alexandria, Egypt). Portfolio & CVs: https://ahmedmohamedbekhit1.github.io/",
         "END:VCARD"
       ].join("\r\n");
 
@@ -2380,7 +2387,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Ahmed_Mohamed_Bekhit.vcf";
+      a.download = "Ahmed_Mohamed_Bekhit_Software_Engineer.vcf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
