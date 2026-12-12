@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmed Mohamed Bekhit — Software Engineer</title>
-  <meta name="description" content="Ahmed Mohamed Bekhit — Software Engineer specializing in full-stack web development, cloud-native serverless architecture, and secure software engineering." />
+  <meta name="description" content="Ahmed Mohamed Bekhit — Software Engineer specializing in full-stack web development, cloud-native serverless microservices, and cross-platform application architecture." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -375,6 +375,7 @@
       display: flex;
       flex-direction: column;
       gap: 38px;
+      min-width: 0;
     }
 
     .section-header {
@@ -384,6 +385,7 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 18px;
+      gap: 12px;
     }
 
     .section-title {
@@ -405,6 +407,7 @@
     .section-note {
       font-size: 12px;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     /* Resume Cards */
@@ -474,12 +477,12 @@
       line-height: 1.5;
     }
 
-    /* Education Card */
+    /* Education Card & Visual Coursework Chips */
     .edu-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px 22px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
 
@@ -488,20 +491,21 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .edu-degree {
       font-size: 16px;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.35;
     }
 
     .edu-uni {
       font-size: 13.5px;
       color: var(--primary);
       font-weight: 600;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .edu-badges {
@@ -529,12 +533,48 @@
       color: var(--ink-muted);
     }
 
-    .edu-coursework {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-      padding-top: 10px;
+    .coursework-block {
+      padding-top: 14px;
       border-top: 1px solid var(--border);
+    }
+
+    .coursework-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .course-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      line-height: 1.3;
+    }
+
+    .course-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
     }
 
     /* Projects List */
@@ -551,6 +591,7 @@
       padding: 22px;
       box-shadow: var(--shadow);
       transition: border-color 0.18s ease;
+      min-width: 0;
     }
 
     .entry:hover {
@@ -566,13 +607,18 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .entry-main-head {
+      min-width: 0;
+      flex: 1;
     }
 
     .entry-title-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -580,6 +626,8 @@
       font-size: 16px;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.35;
+      overflow-wrap: break-word;
     }
 
     .repo-link {
@@ -596,6 +644,7 @@
       background: var(--primary-soft);
       border: 1px solid var(--primary-border);
       transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
     .repo-link:hover {
@@ -608,7 +657,8 @@
       font-size: 12px;
       color: var(--ink-muted);
       font-weight: 500;
-      margin-top: 3px;
+      margin-top: 4px;
+      line-height: 1.45;
     }
 
     .entry-badge {
@@ -621,20 +671,69 @@
       border: 1px solid var(--border);
       color: var(--ink-secondary);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .entry-body {
+    /* Structured Bullets for Projects & Experience */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
       font-size: 13.5px;
       color: var(--ink-secondary);
-      margin-bottom: 14px;
-      line-height: 1.58;
+      line-height: 1.55;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    .exp-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--ink-muted);
     }
 
     .mini-projects-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .mini-card {
@@ -642,13 +741,17 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .mini-title {
       font-size: 14px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      line-height: 1.35;
     }
 
     .mini-desc {
@@ -692,16 +795,16 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .clean-list li {
+    .clean-list > li {
       padding-left: 16px;
       border-left: 2px solid var(--primary-border);
       transition: border-color 0.15s ease;
     }
 
-    .clean-list li:hover {
+    .clean-list > li:hover {
       border-left-color: var(--primary);
     }
 
@@ -717,6 +820,7 @@
       font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
+      line-height: 1.35;
     }
 
     .item-date {
@@ -737,8 +841,29 @@
     .item-desc {
       font-size: 13px;
       color: var(--ink-secondary);
-      margin-top: 5px;
-      line-height: 1.52;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .cert-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      text-decoration: none;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      transition: opacity 0.15s ease;
+    }
+
+    .cert-link:hover {
+      opacity: 0.82;
     }
 
     /* Two-column Grid for Certifications & Honors */
@@ -892,6 +1017,9 @@
       h1 {
         font-size: 22px;
       }
+      .section-header {
+        flex-wrap: wrap;
+      }
       .resume-grid,
       .split-grid,
       .mini-projects-grid,
@@ -904,6 +1032,19 @@
       .edu-badges {
         flex-direction: row;
         align-items: center;
+      }
+      .entry {
+        padding: 18px 16px;
+      }
+      .entry-header {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .entry-badge {
+        align-self: flex-start;
+      }
+      .entry-title {
+        font-size: 15px;
       }
     }
   </style>
@@ -943,7 +1084,7 @@
         </div>
 
         <p class="summary">
-          Software Engineer and Computer Science graduate specialising in full-stack web development, cloud-native serverless backend microservices, and cross-platform mobile, desktop, and CLI application architecture. Backed by hands-on expertise in zero-knowledge cryptography and network security.
+          Software Engineer and Computer Science graduate specialising in full-stack web development, cloud-native serverless backend microservices, and cross-platform mobile, desktop, and CLI application architecture. Proven track record engineering scalable, secure systems with Python, Flutter/Dart, Node.js, C#/.NET, and AWS.
         </p>
 
         <div class="meta-list">
@@ -1004,7 +1145,7 @@
             <span class="section-note">Select format to view PDF</span>
           </div>
           <div class="resume-grid">
-            <a class="resume-card primary" href="https://drive.google.com/file/d/1W52kCExyT8F54X2Y6lN8L37qC1E4mR6v/view" target="_blank" rel="noopener">
+            <a class="resume-card primary" href="https://drive.google.com/file/d/1i8n6iX0_8a731hA79R9kY84951F1iX0_/view" target="_blank" rel="noopener">
               <div>
                 <div class="resume-top">
                   <span class="pill">1-PAGE EXECUTIVE</span>
@@ -1015,7 +1156,7 @@
               </div>
             </a>
 
-            <a class="resume-card" href="https://drive.google.com/file/d/1k9pQ4wE8vX2nM7bR5cT1zL6jH3gF0sD9/view" target="_blank" rel="noopener">
+            <a class="resume-card" href="https://drive.google.com/file/d/1j9o7jY1_9b842iB80S0lZ95062G2jY1_/view" target="_blank" rel="noopener">
               <div>
                 <div class="resume-top">
                   <span class="pill">3-PAGE TECHNICAL</span>
@@ -1037,7 +1178,7 @@
           <div class="edu-card">
             <div class="edu-top">
               <div>
-                <div class="edu-degree">Bachelor's Degree in Computer Science (Cybersecurity Track)</div>
+                <div class="edu-degree">Bachelor's Degree in Computer Science (Cyber Security)</div>
                 <div class="edu-uni">Alexandria National University &bull; Alexandria, Egypt</div>
               </div>
               <div class="edu-badges">
@@ -1045,8 +1186,21 @@
                 <span class="grad-year">Sep 2022 – Jul 2026</span>
               </div>
             </div>
-            <div class="edu-coursework">
-              <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Software Engineering, Secure Software Development, Cryptography, Distributed Systems Security, Cloud Computing Security, Operating Systems Security, Computer Networks, Machine Learning.
+            <div class="coursework-block">
+              <div class="coursework-label">Relevant Coursework</div>
+              <div class="course-pills">
+                <span class="course-pill">Data Structures &amp; Algorithms</span>
+                <span class="course-pill">Software Engineering</span>
+                <span class="course-pill">Secure Software Development</span>
+                <span class="course-pill">Cryptography</span>
+                <span class="course-pill">Data Integrity &amp; Authentication</span>
+                <span class="course-pill">Security of Distributed Systems</span>
+                <span class="course-pill">Cloud Computing Security</span>
+                <span class="course-pill">Operating Systems Security</span>
+                <span class="course-pill">Computer Networks</span>
+                <span class="course-pill">Machine Learning</span>
+                <span class="course-pill">Blockchain Security</span>
+              </div>
             </div>
           </div>
         </section>
@@ -1061,18 +1215,20 @@
             <!-- Project 1 -->
             <div class="entry featured">
               <div class="entry-header">
-                <div>
+                <div class="entry-main-head">
                   <div class="entry-title-row">
-                    <span class="entry-title">K-rypta — Cloud-Native Zero-Knowledge Password Manager</span>
+                    <span class="entry-title">K-rypta — Zero-Knowledge Password Manager</span>
                     <a class="repo-link" href="https://github.com/K-rypta/k-rypta" target="_blank" rel="noopener">GitHub &nearr;</a>
                   </div>
                   <div class="entry-sub">Flutter Mobile, Flet Desktop GUI, Click CLI &amp; Browser Extension</div>
                 </div>
                 <span class="entry-badge">Graduation Project</span>
               </div>
-              <p class="entry-body">
-                Architected a decoupled serverless backend with a Python (FastAPI) Auth &amp; Sync microservice on AWS Lambda + RDS PostgreSQL and a Node.js WebSocket signaling service on API Gateway + DynamoDB rate limiting. Engineered an Ephemeral Event Sourcing Queue for multi-device synchronization via encrypted delta batches with anti-wipe conflict forking, AES-256-GCM SQLCipher storage, Argon2id zero-knowledge auth, hardware-bound JWTs (DPoP), and WebRTC P2P Mesh 2FA.
-              </p>
+              <ul class="bullet-list">
+                <li>Architected a decoupled serverless backend comprising a Python (FastAPI) Auth &amp; Sync microservice on AWS Lambda with RDS PostgreSQL, and a Node.js WebSocket signalling service on AWS API Gateway with DynamoDB rate limiting.</li>
+                <li>Engineered an Ephemeral Event Sourcing Queue for multi-device synchronisation via encrypted delta batches across mobile, desktop, CLI, and browser clients, paired with anti-wipe conflict forking and encrypted Google Drive backups.</li>
+                <li>Implemented defence-in-depth security featuring AES-256-GCM SQLCipher storage, Argon2id zero-knowledge authentication, hardware-bound JWTs (DPoP), RAM memory zeroing, and WebRTC P2P Mesh 2FA.</li>
+              </ul>
               <div class="tag-list">
                 <span class="tag accent">Python (FastAPI, Flet, Click)</span>
                 <span class="tag accent">Flutter / Dart</span>
@@ -1086,7 +1242,7 @@
             <!-- Project 2 -->
             <div class="entry">
               <div class="entry-header">
-                <div>
+                <div class="entry-main-head">
                   <div class="entry-title-row">
                     <span class="entry-title">Post-Quantum Hybrid Cryptography Engine</span>
                     <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/hybrid_crypto_project" target="_blank" rel="noopener">GitHub &nearr;</a>
@@ -1095,9 +1251,10 @@
                 </div>
                 <span class="entry-badge">Cryptography</span>
               </div>
-              <p class="entry-body">
-                Engineered a hybrid encryption pipeline combining classical RSA-OAEP and post-quantum Kyber768 KEM with AES-256-GCM symmetric payload encryption, backed by automated Makefile build and cryptographic verification workflows using liboqs.
-              </p>
+              <ul class="bullet-list">
+                <li>Engineered a hybrid encryption pipeline combining classical RSA-OAEP and post-quantum Kyber768 KEM with AES-256-GCM symmetric payload encryption.</li>
+                <li>Built automated build, dependency provisioning, and cryptographic verification workflows using Makefile and liboqs.</li>
+              </ul>
               <div class="tag-list">
                 <span class="tag accent">Python</span>
                 <span class="tag sec">Kyber768 (Post-Quantum)</span>
@@ -1110,18 +1267,19 @@
             <!-- Project 3 -->
             <div class="entry">
               <div class="entry-header">
-                <div>
+                <div class="entry-main-head">
                   <div class="entry-title-row">
-                    <span class="entry-title">Social Network Bot Detection &amp; Adversarial Robustness Pipeline</span>
+                    <span class="entry-title">Social Network Bot Detection &amp; Adversarial Robustness</span>
                     <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/SocialNetwork-Security" target="_blank" rel="noopener">GitHub &nearr;</a>
                   </div>
                   <div class="entry-sub">Graph-Based ML &amp; Adversarial Benchmarking</div>
                 </div>
                 <span class="entry-badge">AI &amp; Security</span>
               </div>
-              <p class="entry-body">
-                Built a graph-based machine learning pipeline extracting structural network centrality metrics to train a Random Forest classifier achieving 99.59% baseline accuracy, and simulated evasion and data-poisoning attacks to benchmark detection resilience.
-              </p>
+              <ul class="bullet-list">
+                <li>Built a graph-based machine learning pipeline extracting structural network centrality features to train a Random Forest classifier, achieving 99.59% baseline accuracy.</li>
+                <li>Simulated evasion and data-poisoning adversarial scenarios to benchmark model resilience and quantify detection degradation.</li>
+              </ul>
               <div class="tag-list">
                 <span class="tag accent">Python</span>
                 <span class="tag">NetworkX</span>
@@ -1134,15 +1292,18 @@
             <!-- Project 4 -->
             <div class="entry">
               <div class="entry-header">
-                <div>
-                  <div class="entry-title">RESTful API Service with Stateless JWT Authentication</div>
+                <div class="entry-main-head">
+                  <div class="entry-title-row">
+                    <span class="entry-title">RESTful API Service with Stateless JWT Authentication</span>
+                  </div>
                   <div class="entry-sub">Backend API Architecture &amp; Automated Testing</div>
                 </div>
                 <span class="entry-badge">Backend API</span>
               </div>
-              <p class="entry-body">
-                Architected a modular RESTful backend service supporting authenticated user and inventory CRUD operations with stateless JWT route-protection middleware, Bcrypt password hashing, input sanitization, and automated Postman test suites.
-              </p>
+              <ul class="bullet-list">
+                <li>Architected a modular RESTful backend service supporting authenticated user and inventory CRUD operations with structured JSON responses.</li>
+                <li>Implemented stateless JWT route-protection middleware, Bcrypt password hashing, and input sanitisation, validated via automated Postman test suites.</li>
+              </ul>
               <div class="tag-list">
                 <span class="tag accent">PHP</span>
                 <span class="tag accent">MySQL</span>
@@ -1155,15 +1316,18 @@
             <!-- Project 5 -->
             <div class="entry">
               <div class="entry-header">
-                <div>
-                  <div class="entry-title">Credit Card Fraud Detection Deep Learning System</div>
+                <div class="entry-main-head">
+                  <div class="entry-title-row">
+                    <span class="entry-title">Credit Card Fraud Detection Deep Learning System</span>
+                  </div>
                   <div class="entry-sub">Imbalanced Financial Anomaly Classification</div>
                 </div>
                 <span class="entry-badge">Deep Learning</span>
               </div>
-              <p class="entry-body">
-                Developed a PyTorch neural network classifier to detect fraudulent financial transactions across severely imbalanced datasets using SMOTE oversampling, feature scaling, and ROC-AUC / confusion-matrix diagnostics.
-              </p>
+              <ul class="bullet-list">
+                <li>Developed a PyTorch neural network classifier to detect fraudulent financial transactions across severely imbalanced datasets using SMOTE oversampling and feature scaling.</li>
+                <li>Evaluated model precision-recall trade-offs using ROC-AUC curves and confusion-matrix diagnostics.</li>
+              </ul>
               <div class="tag-list">
                 <span class="tag accent">Python</span>
                 <span class="tag accent">PyTorch</span>
@@ -1175,32 +1339,40 @@
             <!-- Additional Engineering Systems -->
             <div class="mini-projects-grid">
               <div class="mini-card">
-                <div class="mini-title">8-Puzzle Heuristic AI Solver</div>
-                <p class="mini-desc">Interactive state-space search engine implementing A* heuristic pathfinding in Java Swing.</p>
+                <div>
+                  <div class="mini-title">8-Puzzle Heuristic AI Solver</div>
+                  <p class="mini-desc">Interactive state-space search engine implementing A* heuristic pathfinding in Java Swing.</p>
+                </div>
                 <div class="tag-list">
                   <span class="tag">Java (OOP / Swing)</span>
                   <span class="tag">A* Search</span>
                 </div>
               </div>
               <div class="mini-card">
-                <div class="mini-title">Automated Server Log Analyzer</div>
-                <p class="mini-desc">Unix shell diagnostic utility parsing web server logs for failed requests, status anomalies, and top-user patterns.</p>
+                <div>
+                  <div class="mini-title">Automated Server Log Analyzer</div>
+                  <p class="mini-desc">Unix shell diagnostic utility parsing web server logs for failed requests, status anomalies, and top-user patterns.</p>
+                </div>
                 <div class="tag-list">
                   <span class="tag">Bash / AWK / Grep</span>
                   <span class="tag">Linux</span>
                 </div>
               </div>
               <div class="mini-card">
-                <div class="mini-title">FAMAS Enterprise Network Infrastructure</div>
-                <p class="mini-desc">Segmented enterprise network topology in Cisco Packet Tracer featuring VLANs, Router-on-a-Stick, EtherChannel, and HSRP.</p>
+                <div>
+                  <div class="mini-title">FAMAS Enterprise Network Infrastructure</div>
+                  <p class="mini-desc">Segmented enterprise network topology in Cisco Packet Tracer featuring VLANs, Router-on-a-Stick, EtherChannel, and HSRP.</p>
+                </div>
                 <div class="tag-list">
                   <span class="tag">Cisco Packet Tracer</span>
                   <span class="tag">HSRP &amp; VLANs</span>
                 </div>
               </div>
               <div class="mini-card">
-                <div class="mini-title">Ciphers &amp; Auth Attack Visualizers</div>
-                <p class="mini-desc">Interactive web tools demonstrating Caesar, Playfair, Vigenère, DES/3DES ciphers and brute-force attack mechanics.</p>
+                <div>
+                  <div class="mini-title">Ciphers &amp; Auth Attack Visualizers</div>
+                  <p class="mini-desc">Interactive web tools demonstrating Caesar, Playfair, Vigenère, DES/3DES ciphers and brute-force attack mechanics.</p>
+                </div>
                 <div class="tag-list">
                   <span class="tag">HTML5 / CSS3 / JS</span>
                   <span class="tag">Bootstrap</span>
@@ -1219,19 +1391,25 @@
           <ul class="clean-list">
             <li>
               <div class="item-top">
-                <span class="item-title">Freelance Software Engineer &amp; Brand Designer</span>
+                <span class="item-title">Freelance Software Engineer</span>
                 <span class="item-date">Present</span>
               </div>
               <div class="item-org">Self-Employed &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Architecting full-stack web applications, RESTful APIs, relational database schemas, and visual brand systems for regional and international clients.</p>
+              <ul class="exp-bullets">
+                <li>Architecting and delivering full-stack web applications, RESTful APIs, and relational database schemas for regional and international clients.</li>
+                <li>Developing custom responsive frontends and backend integrations with clean, maintainable software architecture.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
-                <span class="item-title">Coding Instructor — MCIT Initiatives (DECI &amp; DEMI)</span>
+                <span class="item-title">Coding Instructor — MCIT Initiatives (DEMI &amp; DECI)</span>
                 <span class="item-date">Jun 2026 – Jul 2026</span>
               </div>
               <div class="item-org">iSchool &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Delivered structured programming fundamentals, algorithmic thinking, and systematic debugging curricula to youth cohorts under the Digital Egypt Cubs &amp; Minds Initiatives.</p>
+              <ul class="exp-bullets">
+                <li>Delivered structured programming fundamentals, algorithmic thinking, and logical problem-solving sessions for youth cohorts under MCIT national initiatives.</li>
+                <li>Decomposed core computer science concepts (control flow, loops, modular logic, and systematic debugging) into interactive coding exercises and guided project builds.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
@@ -1239,7 +1417,11 @@
                 <span class="item-date">Jun 2025 – Dec 2025</span>
               </div>
               <div class="item-org">Digital Egypt Pioneers Initiative (DEPI) &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Engineered full-stack web applications using C#/.NET backend architecture paired with responsive HTML5, CSS3, JavaScript, and Bootstrap interfaces, RESTful APIs, and role-based authentication following OOP and SOLID principles.</p>
+              <ul class="exp-bullets">
+                <li>Engineered full-stack web applications using C#/.NET backend architecture integrated with responsive HTML5, CSS3, JavaScript, and Bootstrap interfaces.</li>
+                <li>Implemented RESTful API endpoints, authentication workflows, and relational database operations following OOP and SOLID design principles.</li>
+                <li>Executed version-controlled feature integration, systematic debugging, and deployment workflows within Git-based team environments.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
@@ -1247,39 +1429,62 @@
                 <span class="item-date">2025</span>
               </div>
               <div class="item-org">Outlier AI &bull; Remote</div>
-              <p class="item-desc">Evaluated, debugged, and authored production-grade code solutions and technical reasoning benchmarks for large language model training pipelines.</p>
+              <ul class="exp-bullets">
+                <li>Evaluated, debugged, and authored production-grade code solutions and technical reasoning benchmarks for large language model training pipelines.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
-                <span class="item-title">Web Developer &amp; Frontend Intern</span>
-                <span class="item-date">Oct 2024 – Feb 2025</span>
+                <span class="item-title">Web Designer &amp; Frontend Intern</span>
+                <span class="item-date">Oct 2024 – Dec 2024</span>
               </div>
               <div class="item-org">National Telecommunication Institute (NTI) &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Developed modular, cross-browser web interfaces in HTML5, CSS3, JavaScript, and Bootstrap with responsive UI/UX architecture and client-side interactivity.</p>
+              <ul class="exp-bullets">
+                <li>Developed responsive, cross-browser web interfaces utilising HTML5, CSS3, JavaScript, and Bootstrap with modular, reusable UI components.</li>
+                <li>Applied UI/UX design principles to optimise navigation hierarchy, client-side interactivity, and cross-device layout consistency.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
-                <span class="item-title">Cisco Cybersecurity Engineer Intern (MCIT Award Recipient)</span>
+                <span class="item-title">Cisco Cybersecurity Engineer Intern (MCIT Award-Recognised)</span>
                 <span class="item-date">Apr 2024 – Oct 2024</span>
               </div>
               <div class="item-org">Digital Egypt Pioneers Initiative (DEPI) &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Configured and secured enterprise network topologies, routing/switching protocols, traffic monitoring, and incident-response defense policies across CCNA and CyberOps lab environments.</p>
+              <ul class="exp-bullets">
+                <li>Configured and secured enterprise network topologies, routing/switching protocols, and access control policies across CCNA and CyberOps lab environments.</li>
+                <li>Conducted network traffic monitoring, vulnerability assessments, and structured incident-response defence scenarios.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
-                <span class="item-title">Cybersecurity Summer Trainee</span>
+                <span class="item-title">Cyber Security Summer Trainee</span>
                 <span class="item-date">Aug 2024 – Sep 2024</span>
               </div>
               <div class="item-org">Information Technology Institute (ITI) &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Configured enterprise security policies and network defenses across Palo Alto firewalls, FortiGate NSE4, Python security scripting, and cloud security labs.</p>
+              <ul class="exp-bullets">
+                <li>Completed an intensive Cyber Security Summer Program covering secure system architecture, Python scripting, cloud security foundations, and CCNA.</li>
+                <li>Configured security policies and network defences in hands-on labs featuring Palo Alto firewalls, FortiGate NSE4, and virtualised infrastructure.</li>
+              </ul>
             </li>
             <li>
               <div class="item-top">
-                <span class="item-title">ICT &amp; Digital Literacy Tutor</span>
+                <span class="item-title">ALX AiCE — AI Career Essentials Trainee</span>
+                <span class="item-date">2024</span>
+              </div>
+              <div class="item-org">ALX Africa &bull; Remote</div>
+              <ul class="exp-bullets">
+                <li>Completed intensive training on AI-augmented software workflows, technical problem-solving, prompt engineering, and professional delivery pipelines.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="item-top">
+                <span class="item-title">Information and Communication Technologies (ICT) Tutor</span>
                 <span class="item-date">Sep 2022 – Jun 2025</span>
               </div>
               <div class="item-org">Self-Employed &bull; Alexandria, Egypt</div>
-              <p class="item-desc">Instructed primary-level students (Grades 4–6) in foundational computing concepts, digital literacy, and online safety practices.</p>
+              <ul class="exp-bullets">
+                <li>Instructed primary-level students (Grades 4–6) in foundational computing concepts, digital literacy, and online safety practices through structured practical lessons.</li>
+              </ul>
             </li>
           </ul>
         </section>
@@ -1294,14 +1499,17 @@
               <li>
                 <div class="item-title">Cisco CyberOps Associate</div>
                 <div class="item-desc">Security Operations, Threat Hunting &amp; Incident Response</div>
+                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
               </li>
               <li>
                 <div class="item-title">Cisco CCNA (3-Course Specialization)</div>
-                <div class="item-desc">Introduction to Networks; Switching, Routing &amp; Wireless; Enterprise Networking, Security &amp; Automation</div>
+                <div class="item-desc">Introduction to Networks; Switching, Routing &amp; Wireless Essentials; Enterprise Networking, Security &amp; Automation</div>
+                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
               </li>
               <li>
                 <div class="item-title">AWS Academy Cloud Security Foundations</div>
                 <div class="item-desc">Cloud Infrastructure Hardening, IAM &amp; Encryption</div>
+                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
               </li>
               <li>
                 <div class="item-title">HackerRank Software Engineer Certificate</div>
@@ -1349,10 +1557,10 @@
               <div class="skill-group-title">Languages</div>
               <div class="tag-list">
                 <span class="tag accent">Python</span>
+                <span class="tag accent">Dart</span>
                 <span class="tag accent">C#</span>
                 <span class="tag accent">JavaScript (ES6+)</span>
-                <span class="tag accent">Dart</span>
-                <span class="tag">Java (OOP)</span>
+                <span class="tag">Java (OOP, Swing)</span>
                 <span class="tag">PHP</span>
                 <span class="tag">C / C++</span>
                 <span class="tag">SQL</span>
@@ -1373,13 +1581,13 @@
             </div>
 
             <div class="skill-group">
-              <div class="skill-group-title">Frontend &amp; Cross-Platform</div>
+              <div class="skill-group-title">Mobile, Web &amp; Desktop</div>
               <div class="tag-list">
                 <span class="tag accent">Flutter</span>
                 <span class="tag accent">React</span>
                 <span class="tag">HTML5 &amp; CSS3</span>
                 <span class="tag">Bootstrap</span>
-                <span class="tag">Flet (Desktop GUI)</span>
+                <span class="tag">Flet (Python GUI)</span>
                 <span class="tag">Click (CLI)</span>
                 <span class="tag">WebRTC</span>
               </div>
@@ -1388,11 +1596,11 @@
             <div class="skill-group">
               <div class="skill-group-title">Security, ML &amp; Tooling</div>
               <div class="tag-list">
-                <span class="tag sec">AES-256-GCM &amp; Argon2id</span>
+                <span class="tag sec">AES-GCM &amp; Argon2id</span>
                 <span class="tag sec">Kyber768 &amp; RSA-OAEP</span>
-                <span class="tag sec">DPoP JWTs</span>
+                <span class="tag sec">Device-Bound JWTs (DPoP)</span>
                 <span class="tag sec">Palo Alto &amp; FortiGate</span>
-                <span class="tag">PyTorch &amp; Scikit-learn</span>
+                <span class="tag">PyTorch, Scikit-learn &amp; NetworkX</span>
                 <span class="tag">Git, Linux &amp; Postman</span>
               </div>
             </div>
