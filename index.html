@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmed Mohamed Bekhit — Software Engineer</title>
-  <meta name="description" content="Ahmed Mohamed Bekhit — Software Engineer specializing in full-stack web development, cloud-native serverless microservices, and cross-platform application architecture." />
+  <meta name="description" content="Ahmed Mohamed Bekhit — Software Engineer specialising in full-stack web development, cloud-native serverless backend microservices, and cross-platform application architecture." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function() {
       const saved = localStorage.getItem('theme');
@@ -96,7 +96,7 @@
       align-items: start;
     }
 
-    /* Left Identity Column */
+    /* Left Sidebar: Identity Card */
     .sidebar {
       position: sticky;
       top: 32px;
@@ -477,7 +477,7 @@
       line-height: 1.5;
     }
 
-    /* Education Card & Visual Coursework Chips */
+    /* Education Card & Compact Coursework Chips */
     .edu-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -491,7 +491,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .edu-degree {
@@ -508,33 +508,16 @@
       margin-top: 3px;
     }
 
-    .edu-badges {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .gpa-badge {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-    }
-
     .grad-year {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11.5px;
       color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .coursework-block {
-      padding-top: 14px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
@@ -543,7 +526,7 @@
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--ink-muted);
       margin-bottom: 10px;
     }
@@ -551,30 +534,25 @@
     .course-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
     }
 
     .course-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 7px;
+      padding: 4px 9px;
+      border-radius: 6px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--ink-secondary);
-      line-height: 1.3;
+      white-space: nowrap;
+      transition: all 0.12s ease;
     }
 
-    .course-pill::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--primary);
-      flex-shrink: 0;
+    .course-pill:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     /* Projects List */
@@ -1028,10 +1006,7 @@
       }
       .edu-top {
         flex-direction: column;
-      }
-      .edu-badges {
-        flex-direction: row;
-        align-items: center;
+        gap: 6px;
       }
       .entry {
         padding: 18px 16px;
@@ -1045,6 +1020,13 @@
       }
       .entry-title {
         font-size: 15px;
+      }
+      .course-pills {
+        gap: 4px;
+      }
+      .course-pill {
+        font-size: 11px;
+        padding: 3px 7px;
       }
     }
   </style>
@@ -1084,7 +1066,7 @@
         </div>
 
         <p class="summary">
-          Software Engineer and Computer Science graduate specialising in full-stack web development, cloud-native serverless backend microservices, and cross-platform mobile, desktop, and CLI application architecture. Proven track record engineering scalable, secure systems with Python, Flutter/Dart, Node.js, C#/.NET, and AWS.
+          Software Engineer and Computer Science graduate specialising in full-stack web development, cloud-native serverless backend microservices, and cross-platform mobile, desktop, and CLI application architecture. Proven track record engineering scalable, secure software systems with Python, Flutter/Dart, Node.js, C#/.NET, and AWS.
         </p>
 
         <div class="meta-list">
@@ -1145,7 +1127,7 @@
             <span class="section-note">Select format to view PDF</span>
           </div>
           <div class="resume-grid">
-            <a class="resume-card primary" href="https://drive.google.com/file/d/1i8n6iX0_8a731hA79R9kY84951F1iX0_/view" target="_blank" rel="noopener">
+            <a class="resume-card primary" href="https://drive.google.com/file/d/1laSiXRbfbH4AmfKBlq0Ss9bLivsSi3Ww/view" target="_blank" rel="noopener">
               <div>
                 <div class="resume-top">
                   <span class="pill">1-PAGE EXECUTIVE</span>
@@ -1156,7 +1138,7 @@
               </div>
             </a>
 
-            <a class="resume-card" href="https://drive.google.com/file/d/1j9o7jY1_9b842iB80S0lZ95062G2jY1_/view" target="_blank" rel="noopener">
+            <a class="resume-card" href="https://drive.google.com/file/d/1200mqZ5J5s2vcnqQjypx4MdAAnkMluIB/view" target="_blank" rel="noopener">
               <div>
                 <div class="resume-top">
                   <span class="pill">3-PAGE TECHNICAL</span>
@@ -1181,10 +1163,7 @@
                 <div class="edu-degree">Bachelor's Degree in Computer Science (Cyber Security)</div>
                 <div class="edu-uni">Alexandria National University &bull; Alexandria, Egypt</div>
               </div>
-              <div class="edu-badges">
-                <span class="gpa-badge">GPA: 3.14 / 4.0</span>
-                <span class="grad-year">Sep 2022 – Jul 2026</span>
-              </div>
+              <span class="grad-year">Sep 2022 – Jul 2026</span>
             </div>
             <div class="coursework-block">
               <div class="coursework-label">Relevant Coursework</div>
@@ -1193,12 +1172,12 @@
                 <span class="course-pill">Software Engineering</span>
                 <span class="course-pill">Secure Software Development</span>
                 <span class="course-pill">Cryptography</span>
-                <span class="course-pill">Data Integrity &amp; Authentication</span>
-                <span class="course-pill">Security of Distributed Systems</span>
+                <span class="course-pill">Distributed Systems Security</span>
                 <span class="course-pill">Cloud Computing Security</span>
                 <span class="course-pill">Operating Systems Security</span>
                 <span class="course-pill">Computer Networks</span>
                 <span class="course-pill">Machine Learning</span>
+                <span class="course-pill">Data Integrity &amp; Authentication</span>
                 <span class="course-pill">Blockchain Security</span>
               </div>
             </div>
@@ -1218,7 +1197,7 @@
                 <div class="entry-main-head">
                   <div class="entry-title-row">
                     <span class="entry-title">K-rypta — Zero-Knowledge Password Manager</span>
-                    <a class="repo-link" href="https://github.com/K-rypta/k-rypta" target="_blank" rel="noopener">GitHub &nearr;</a>
+                    <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/K-rypta" target="_blank" rel="noopener">GitHub &nearr;</a>
                   </div>
                   <div class="entry-sub">Flutter Mobile, Flet Desktop GUI, Click CLI &amp; Browser Extension</div>
                 </div>
@@ -1245,7 +1224,7 @@
                 <div class="entry-main-head">
                   <div class="entry-title-row">
                     <span class="entry-title">Post-Quantum Hybrid Cryptography Engine</span>
-                    <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/hybrid_crypto_project" target="_blank" rel="noopener">GitHub &nearr;</a>
+                    <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/Hybrid-Encryption-System-RSA-Kyber768-AES-256-GCM" target="_blank" rel="noopener">GitHub &nearr;</a>
                   </div>
                   <div class="entry-sub">Quantum-Resistant Hybrid Encryption Pipeline</div>
                 </div>
@@ -1270,7 +1249,7 @@
                 <div class="entry-main-head">
                   <div class="entry-title-row">
                     <span class="entry-title">Social Network Bot Detection &amp; Adversarial Robustness</span>
-                    <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/SocialNetwork-Security" target="_blank" rel="noopener">GitHub &nearr;</a>
+                    <a class="repo-link" href="https://github.com/ahmedmohamedbekhit1/Social-Network-Bot-Detection" target="_blank" rel="noopener">GitHub &nearr;</a>
                   </div>
                   <div class="entry-sub">Graph-Based ML &amp; Adversarial Benchmarking</div>
                 </div>
@@ -1497,23 +1476,24 @@
             </div>
             <ul class="clean-list">
               <li>
+                <div class="item-title">HackerRank Software Engineer Certificate</div>
+                <div class="item-desc">Verified Data Structures, Algorithms &amp; SQL Proficiency (Dec 2026)</div>
+                <a class="cert-link" href="https://www.hackerrank.com/certificates/iframe/de2dc9a76b78" target="_blank" rel="noopener">Verify Certificate &nearr;</a>
+              </li>
+              <li>
                 <div class="item-title">Cisco CyberOps Associate</div>
                 <div class="item-desc">Security Operations, Threat Hunting &amp; Incident Response</div>
-                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
+                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit/badges/credly" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
               </li>
               <li>
                 <div class="item-title">Cisco CCNA (3-Course Specialization)</div>
                 <div class="item-desc">Introduction to Networks; Switching, Routing &amp; Wireless Essentials; Enterprise Networking, Security &amp; Automation</div>
-                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
+                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit/badges/credly" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
               </li>
               <li>
                 <div class="item-title">AWS Academy Cloud Security Foundations</div>
                 <div class="item-desc">Cloud Infrastructure Hardening, IAM &amp; Encryption</div>
-                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
-              </li>
-              <li>
-                <div class="item-title">HackerRank Software Engineer Certificate</div>
-                <div class="item-desc">Verified Data Structures, Algorithms &amp; SQL Proficiency</div>
+                <a class="cert-link" href="https://www.credly.com/users/ahmed-mohamed-bekhit/badges/credly" target="_blank" rel="noopener">Verify on Credly &nearr;</a>
               </li>
               <li>
                 <div class="item-title">ITI MaharaTech Security Track</div>
